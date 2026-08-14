@@ -46,7 +46,7 @@ Content-Type: application/json
 }
 
 ### DELETE /movies/:id — remove um filme existente (ajuste o id)
-DELETE {{baseUrl}}/movies/2
+DELETE {{baseUrl}}/movies/7
 
 
 ###############################################################################

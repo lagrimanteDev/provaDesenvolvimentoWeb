@@ -36,7 +36,7 @@ export default function MovieCard({ movie, onToggle, onDelete }: MovieCardProps)
         */}
         <button
           type="button"
-          onClick={() => {}}
+          onClick={() => onToggle(movie)}
           className="rounded border border-gray-300 px-3 py-1 text-xs font-medium text-gray-700 hover:bg-gray-50"
         >
           Alternar status

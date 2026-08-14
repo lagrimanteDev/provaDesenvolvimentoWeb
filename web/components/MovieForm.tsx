@@ -23,6 +23,12 @@ export default function MovieForm({ onCreate }: MovieFormProps) {
 
   async function onSubmit(data: MovieFormData) {
     await onCreate(data);
+    // await fetch("http://localhost:3001/movies", {
+    //     method: "POST",
+    //     headers: { "Content-Type": "application/json" },
+    //     body: JSON.stringify(data),
+    //   });
+  
     reset();
   }
 
@@ -42,7 +48,7 @@ export default function MovieForm({ onCreate }: MovieFormProps) {
           id="title"
           type="text"
           {...register("title")}
-          className="rounded border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="rounded border text-gray-700 border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
         {errors.title && (
           <p className="text-xs text-red-600">{errors.title.message}</p>
@@ -58,14 +64,27 @@ export default function MovieForm({ onCreate }: MovieFormProps) {
           id="director"
           type="text"
           {...register("director")}
-          className="rounded border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="rounded border  text-gray-700 border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
         {errors.director && (
           <p className="text-xs text-red-600">{errors.director.message}</p>
         )}
       </div>
 
-      {/*
+      { <div className="flex flex-col gap-1">
+        <label htmlFor="year" className="text-sm font-medium text-gray-700">
+          Ano
+        </label>
+        <input
+          id="year"
+          type="text"
+          {...register("year")}
+          className="rounded border  text-gray-700 border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+        {errors.title && (
+          <p className="text-xs text-red-600">{errors.year?.message}</p>
+        )}
+      </div>/*
         TODO (aluno): campo "year"
         - Siga o modelo dos campos "title"/"director" acima.
         - Use type="number" no <input>.
@@ -75,13 +94,39 @@ export default function MovieForm({ onCreate }: MovieFormProps) {
         - Exiba errors.year?.message, se houver.
       */}
 
-      {/*
+      {<div className="flex flex-col gap-1">
+        <label htmlFor="genre" className="text-sm font-medium text-gray-700">
+          Gênero
+        </label>
+        <input
+          id="genre"
+          type="text"
+          {...register("genre")}
+          className="rounded border  text-gray-700 border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+        {errors.title && (
+          <p className="text-xs text-red-600">{errors.genre?.message}</p>
+        )}
+      </div>/*
         TODO (aluno): campo "genre"
         - Siga o modelo dos campos "title"/"director" acima.
         - Exiba errors.genre?.message, se houver.
       */}
 
-      {/*
+      {<div className="flex flex-col gap-1">
+        <label htmlFor="watched" className="text-sm font-medium text-gray-700">
+          Já Assistido
+        </label>
+        <input
+          id="watched"
+          type="checkbox"
+          {...register("watched")}
+          className="rounded border text-gray-700 border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+        {errors.title && (
+          <p className="text-xs text-red-600">{errors.watched?.message}</p>
+        )}
+      </div>/*
         TODO (aluno): campo "watched"
         - Use um <input type="checkbox" {...register('watched')} />.
         - Adicione um <label> "Já assistido".
