@@ -47,7 +47,7 @@ export default function Home() {
 
   return (
     <main className="mx-auto min-h-screen max-w-5xl px-4 py-8">
-      <h1 className="mb-6 text-2xl font-bold text-gray-900">
+      <h1 className="mb-6 text-2xl font-bold text-zinc-200 text-gray-700">
         Catálogo de Filmes
       </h1>
 

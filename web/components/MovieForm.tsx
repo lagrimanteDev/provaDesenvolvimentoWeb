@@ -23,11 +23,11 @@ export default function MovieForm({ onCreate }: MovieFormProps) {
 
   async function onSubmit(data: MovieFormData) {
     await onCreate(data);
-    // await fetch("http://localhost:3001/movies", {
-    //     method: "POST",
-    //     headers: { "Content-Type": "application/json" },
-    //     body: JSON.stringify(data),
-    //   });
+    const  resp = await fetch("http://localhost:3001/movies", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
   
     reset();
   }
